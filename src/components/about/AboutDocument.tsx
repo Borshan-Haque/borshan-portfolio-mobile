@@ -5,6 +5,7 @@ import { CASE_FILE_DATA } from "@/data/caseFile";
 
 interface AboutDocumentProps {
   children: React.ReactNode;
+  reducedMotion?: boolean;
 }
 
 /**
@@ -13,7 +14,7 @@ interface AboutDocumentProps {
  * right-side section tabs, and warm directional top-right lighting
  * so the full About content lives inside the opened dossier.
  */
-export function AboutDocument({ children }: AboutDocumentProps) {
+export function AboutDocument({ children, reducedMotion = false }: AboutDocumentProps) {
   return (
     <div className="relative mx-auto w-[94%] max-w-[448px]">
       {/* Subtle opened left manila cover edge (continuous with State 2 reference) */}
@@ -44,18 +45,24 @@ export function AboutDocument({ children }: AboutDocumentProps) {
       {/* Stacked inner paper edge backing */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px] rounded-sm bg-[#cbb38a] border border-[#A88A57]/45"
+        className="pointer-events-none absolute inset-0 translate-x-[5px] translate-y-[5px] rounded-sm bg-[#bfa57b] border border-[#A88A57]/40"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 translate-x-[2.5px] translate-y-[2.5px] rounded-sm bg-[#d5c09b] border border-[#A88A57]/45"
       />
 
       {/* Main readable aged-ivory document sheet */}
       <article className="relative z-10 paper-surface text-[#100D0A] rounded-sm shadow-[0_24px_60px_rgba(0,0,0,0.75)] border border-[#A88A57]/55 px-5 min-[390px]:px-6 pt-7 pb-9">
-        {/* Consistent warm top-right lamp highlight */}
+        {/* Consistent warm top-right lamp highlight synchronized with tungsten flicker */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-sm"
+          className={`pointer-events-none absolute inset-0 rounded-sm ${
+            reducedMotion ? "" : "animate-tungsten-flicker"
+          }`}
           style={{
             background:
-              "radial-gradient(circle at 90% 6%, rgba(255, 228, 184, 0.28), transparent 48%)",
+              "radial-gradient(circle at 90% 6%, rgba(255, 228, 184, 0.3), transparent 48%)",
           }}
         />
         <div className="relative z-10">{children}</div>

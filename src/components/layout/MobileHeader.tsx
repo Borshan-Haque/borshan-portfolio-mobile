@@ -24,8 +24,11 @@ export function MobileHeader({ onNavigate }: MobileHeaderProps) {
   };
 
   return (
-    <header className="fixed top-0 inset-x-0 z-40 bg-[#100D0A]/85 backdrop-blur-md border-b border-[#A88A57]/25 pt-safe">
-      <div className="mx-auto max-w-[480px] px-4 h-12 flex items-center justify-between">
+    <header
+      style={{ paddingTop: "var(--header-top-pad)" }}
+      className="fixed top-0 inset-x-0 z-40 bg-[#100D0A]/85 backdrop-blur-md border-b border-[#A88A57]/25"
+    >
+      <div className="mx-auto max-w-[480px] px-4 h-[var(--header-bar-height)] flex items-center justify-between">
         {/* BH Monogram + subtle handwritten signature */}
         <a
           href="#case-file-hero"

@@ -14,10 +14,10 @@ export function AboutReveal({
   progress = 1,
   reducedMotion = false,
 }: AboutRevealProps) {
-  // Stage 05 (0.88 -> 0.98): seamless opacity handoff from expanded 3D page to full HTML AboutDocument
+  // Stage 05 (0.88 -> 0.96): reaches full opacity before CSSCaseFile fades out at 0.92 -> 1.00
   const handoffOpacity = reducedMotion
     ? 1
-    : Math.max(0, Math.min(1, (progress - 0.88) / 0.1));
+    : Math.max(0, Math.min(1, (progress - 0.88) / 0.08));
   const isInteractive = reducedMotion || progress >= 0.88;
 
   return (
@@ -28,14 +28,13 @@ export function AboutReveal({
       style={{
         opacity: handoffOpacity,
         pointerEvents: isInteractive ? "auto" : "none",
+        paddingTop: reducedMotion ? "1.5rem" : "calc(var(--header-height) + 0.75rem)",
       }}
       className={`relative z-20 px-2 pb-16 pb-safe ${
-        reducedMotion
-          ? "pt-6 bg-[#100D0A]"
-          : "-mt-[100svh] pt-[calc(env(safe-area-inset-top)+4.25rem)] bg-transparent"
+        reducedMotion ? "bg-[#100D0A]" : "-mt-[100svh] bg-transparent"
       }`}
     >
-      <AboutDocument>
+      <AboutDocument reducedMotion={reducedMotion}>
         {/* Document Header */}
         <div className="flex items-center justify-between border-b border-[#251910]/20 pb-3">
           <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#B51D23]">

@@ -25,11 +25,15 @@ function getReducedMotionSnapshot() {
 }
 
 function getStageLabel(p: number): string {
-  if (p < 0.1) return "01 — CLOSED DOSSIER";
-  if (p < 0.45) return "02 — COVER OPENING";
-  if (p < 0.6) return "03 — OPEN DOSSIER";
+  if (p < 0.06) return "01 — CLOSED DOSSIER";
+  if (p < 0.4) return "02 — COVER OPENING";
+  if (p < 0.5) return "03 — OPEN DOSSIER";
   if (p < 0.9) return "04 — DOCUMENT EXPANSION";
   return "05 — ABOUT DOCUMENT";
+}
+
+function easeInOutQuad(t: number): number {
+  return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 }
 
 export function CaseFileOpeningController() {
@@ -63,35 +67,37 @@ export function CaseFileOpeningController() {
     () => false
   );
 
-  // Measure scroll range directly against #about-reveal offsetTop
-  // Avoid resetting bounds on minor Android address bar height changes
-  const measureBounds = useCallback((force = false) => {
-    const wrapper = wrapperRef.current;
-    const aboutEl = document.getElementById("about-reveal");
-    if (!wrapper || !aboutEl) return;
+  // Measure scroll range directly against #about-reveal top; ignore Android address bar height jitter
+  const measureBounds = useCallback(
+    (force = false) => {
+      const wrapper = wrapperRef.current;
+      const aboutEl = document.getElementById("about-reveal");
+      if (!wrapper || !aboutEl) return;
 
-    const vw = window.innerWidth;
-    if (!force && lastWidthRef.current !== 0 && Math.abs(vw - lastWidthRef.current) < 2) {
-      return;
-    }
-    lastWidthRef.current = vw;
+      const vw = window.innerWidth;
+      if (!force && lastWidthRef.current !== 0 && Math.abs(vw - lastWidthRef.current) < 2) {
+        return;
+      }
+      lastWidthRef.current = vw;
 
-    const start = wrapper.getBoundingClientRect().top + window.scrollY;
-    const aboutTop = aboutEl.getBoundingClientRect().top + window.scrollY;
-    const range = Math.max(1, aboutTop - start);
-    const end = start + range;
-    boundsRef.current = { start, end, range };
+      const start = wrapper.getBoundingClientRect().top + window.scrollY;
+      const aboutTop = aboutEl.getBoundingClientRect().top + window.scrollY;
+      const range = Math.max(1, aboutTop - start);
+      const end = start + range;
+      boundsRef.current = { start, end, range };
 
-    if (showDebug && stickyRef.current) {
-      setDebugStats((prev) => ({
-        ...prev,
-        stageW: stickyRef.current?.clientWidth ?? vw,
-        stageH: stickyRef.current?.clientHeight ?? window.innerHeight,
-        start: Math.round(start),
-        end: Math.round(end),
-      }));
-    }
-  }, [showDebug]);
+      if (showDebug && stickyRef.current) {
+        setDebugStats((prev) => ({
+          ...prev,
+          stageW: stickyRef.current?.clientWidth ?? vw,
+          stageH: stickyRef.current?.clientHeight ?? window.innerHeight,
+          start: Math.round(start),
+          end: Math.round(end),
+        }));
+      }
+    },
+    [showDebug]
+  );
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -142,17 +148,17 @@ export function CaseFileOpeningController() {
     };
   }, [measureBounds, reducedMotion, showDebug]);
 
-  // Sample lamp intensity only in ?debug=1 mode
+  // Sample shared 8.5s lamp flicker intensity only when ?debug=1 is active
   useEffect(() => {
     if (!showDebug || reducedMotion) return;
     const id = setInterval(() => {
-      const t = (performance.now() % 9000) / 9000;
-      const approx = 1 - Math.sin(t * Math.PI) * 0.11;
-      setDebugStats((prev) => ({
-        ...prev,
-        lampIntensity: Number(approx.toFixed(2)),
-      }));
-    }, 250);
+      const phase = (performance.now() % 8500) / 8500;
+      let intensity = 1;
+      if (phase > 0.14 && phase < 0.24) intensity = 0.92;
+      else if (phase > 0.56 && phase < 0.68) intensity = 0.86;
+      else if (phase > 0.8 && phase < 0.88) intensity = 0.91;
+      setDebugStats((prev) => ({ ...prev, lampIntensity: intensity }));
+    }, 200);
     return () => clearInterval(id);
   }, [reducedMotion, showDebug]);
 
@@ -167,7 +173,7 @@ export function CaseFileOpeningController() {
     return () => cancelAutoScroll();
   }, [cancelAutoScroll]);
 
-  // Tap-to-Open: smoothly animates native scrollY through cover open -> hold -> expand -> About
+  // Tap-to-Open: responsive 1350ms opening sequence along native scrollY
   const handleOpenCaseFile = useCallback(
     (source = "dossier") => {
       if (showDebug) {
@@ -187,10 +193,9 @@ export function CaseFileOpeningController() {
       const targetY = boundsRef.current.end;
       if (Math.abs(targetY - startY) < 4) return;
 
-      const duration = 1850;
+      const duration = 1350;
       const startTime = performance.now();
 
-      // Interrupt ONLY on actual scroll/drag (touchmove or wheel), never on tap touchstart
       const onUserInterrupt = () => {
         cancelAutoScroll();
         if (showDebug) {
@@ -209,7 +214,7 @@ export function CaseFileOpeningController() {
       const step = (now: number) => {
         const elapsed = now - startTime;
         const t = Math.min(1, elapsed / duration);
-        const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        const eased = easeInOutQuad(t);
 
         window.scrollTo(0, startY + (targetY - startY) * eased);
 
@@ -230,12 +235,10 @@ export function CaseFileOpeningController() {
     [cancelAutoScroll, measureBounds, reducedMotion, showDebug]
   );
 
-  // Telemetry values for ?debug=1
-  const openT = Math.max(0, Math.min(1, (progress - 0.1) / 0.35));
-  const coverAngle =
-    -(openT < 0.5 ? 4 * openT * openT * openT : 1 - Math.pow(-2 * openT + 2, 3) / 2) *
-    144;
-  const expansionT = Math.max(0, Math.min(1, (progress - 0.6) / 0.3));
+  // Synchronized telemetry values for ?debug=1
+  const openT = Math.max(0, Math.min(1, (progress - 0.06) / 0.34));
+  const coverAngle = -easeInOutQuad(openT) * 144;
+  const expansionT = Math.max(0, Math.min(1, (progress - 0.5) / 0.4));
 
   return (
     <section
@@ -244,7 +247,7 @@ export function CaseFileOpeningController() {
       aria-label="Case File Hero and About"
       className="relative w-full bg-[#100D0A]"
     >
-      {/* Sticky Cinematic Stage (stays pinned across opening, expansion, and About backdrop) */}
+      {/* Sticky Cinematic Stage */}
       <div
         ref={stickyRef}
         className="sticky top-0 h-[100svh] w-full overflow-hidden z-10"
@@ -264,8 +267,8 @@ export function CaseFileOpeningController() {
         </CinematicHero>
       </div>
 
-      {/* Natural Scroll Distance for Stage 01 -> 05 */}
-      {!reducedMotion && <div className="h-[150svh]" aria-hidden="true" />}
+      {/* Reduced, responsive scroll distance for Stage 01 -> 05 */}
+      {!reducedMotion && <div className="h-[125svh]" aria-hidden="true" />}
 
       {/* Seamless Full-Width About Document Container */}
       <AboutReveal progress={progress} reducedMotion={reducedMotion} />

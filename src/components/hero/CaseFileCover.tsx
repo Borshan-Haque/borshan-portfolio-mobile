@@ -17,7 +17,7 @@ export function CaseFileCover({
   return (
     <div
       style={{
-        transform: `translateZ(14px) rotateY(${coverAngle}deg)`,
+        transform: `translateZ(13px) rotateY(${coverAngle}deg)`,
         transformOrigin: "left center",
         transformStyle: "preserve-3d",
       }}
@@ -35,35 +35,45 @@ export function CaseFileCover({
             onTapOpen?.();
           }
         }}
-        style={{ backfaceVisibility: "hidden" }}
-        className="absolute inset-0 cursor-pointer rounded-r-[6px] rounded-l-[2px] manila-surface border border-[#251910]/45 shadow-[0_22px_42px_rgba(0,0,0,0.65),inset_-2px_0_6px_rgba(37,25,16,0.22)] p-4 min-[390px]:p-5 flex flex-col justify-between select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B51D23]"
+        style={{ backfaceVisibility: "hidden", touchAction: "manipulation" }}
+        className="absolute inset-0 cursor-pointer rounded-r-[7px] rounded-l-[2px] manila-surface border border-[#251910]/55 shadow-[0_22px_44px_rgba(0,0,0,0.68),inset_0_0_16px_rgba(37,25,16,0.22),inset_-2px_0_5px_rgba(37,25,16,0.25)] p-4 min-[390px]:p-5 flex flex-col justify-between select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B51D23]"
       >
-        {/* Subtle paper fiber grain & worn edge patina */}
+        {/* Fine paper fiber grain */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-r-[6px] film-grain opacity-75"
+          className="pointer-events-none absolute inset-0 rounded-r-[7px] film-grain opacity-85"
         />
 
-        {/* Synchronized warm lamp illumination overlay (brighter upper-right, darker lower-left) */}
+        {/* Subtle diagonal handling crease & corner wear */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 rounded-r-[6px] ${
+          className="pointer-events-none absolute inset-0 rounded-r-[7px]"
+          style={{
+            background:
+              "linear-gradient(132deg, transparent 42%, rgba(255,244,224,0.08) 49.5%, rgba(37,25,16,0.12) 50.5%, transparent 56%)",
+          }}
+        />
+
+        {/* Synchronized warm lamp illumination on front cover (brighter upper-right, darker lower-left) */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 rounded-r-[7px] ${
             reducedMotion ? "" : "animate-tungsten-flicker"
           }`}
           style={{
             background:
-              "radial-gradient(circle at 86% 12%, rgba(255, 224, 178, 0.3) 0%, rgba(240, 200, 145, 0.08) 46%, rgba(16, 11, 7, 0.28) 100%)",
+              "radial-gradient(circle at 88% 10%, rgba(255, 226, 180, 0.34) 0%, rgba(240, 200, 145, 0.09) 46%, rgba(16, 11, 7, 0.3) 100%)",
           }}
         />
 
-        {/* Left spine fold crease */}
+        {/* Physically connected left spine fold crease */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-[#251910]/30 via-[#e9dcc2]/15 to-transparent"
+          className="pointer-events-none absolute inset-y-0 left-0 w-5 bg-gradient-to-r from-[#251910]/40 via-[#e9dcc2]/18 to-transparent border-r border-[#251910]/15"
         />
 
         {/* Top Classification Metadata */}
-        <div className="relative z-10 pl-1.5 space-y-1">
+        <div className="relative z-10 pl-2 space-y-1">
           <p className="font-mono text-[9.5px] min-[390px]:text-[10px] font-semibold tracking-[0.2em] text-[#251910]/85">
             {CASE_FILE_DATA.classification}
           </p>
@@ -73,15 +83,21 @@ export function CaseFileCover({
           <div className="pt-1 border-b border-[#251910]/25 w-4/5" />
         </div>
 
-        {/* Center Red PORTFOLIO Rubber Stamp */}
-        <div className="relative z-10 self-end mr-2 -rotate-12 border-[2.5px] border-[#B51D23]/85 px-3 py-1 shadow-[inset_0_0_0_1px_rgba(181,29,35,0.3)]">
+        {/* Authentic Distressed Red PORTFOLIO Rubber Stamp */}
+        <div
+          className="relative z-10 self-end mr-2 -rotate-12 border-[2.5px] border-[#B51D23]/80 px-3 py-1 shadow-[inset_0_0_0_1px_rgba(181,29,35,0.28)] opacity-90"
+          style={{
+            maskImage:
+              "radial-gradient(circle at 22% 35%, rgba(0,0,0,0.95), rgba(0,0,0,0.72) 55%, rgba(0,0,0,0.92))",
+          }}
+        >
           <span className="font-mono text-xs min-[390px]:text-sm font-bold tracking-[0.22em] text-[#B51D23]/90">
             {CASE_FILE_DATA.stamp}
           </span>
         </div>
 
-        {/* Bottom Signature & Decorative Deep-Red BH Wax Seal */}
-        <div className="relative z-10 pl-1.5 flex items-end justify-between gap-2">
+        {/* Bottom Signature & Melted Deep-Red BH Wax Seal */}
+        <div className="relative z-10 pl-2 flex items-end justify-between gap-2">
           <div>
             <span className="block font-[family-name:var(--font-signature)] text-[1.65rem] min-[390px]:text-[1.85rem] leading-none text-[#17110b]/85">
               {CASE_FILE_DATA.fullName}
@@ -91,62 +107,80 @@ export function CaseFileCover({
             </span>
           </div>
 
-          {/* Decorative Irregular Deep-Red BH Wax Seal (no thread) */}
+          {/* Realistic Deep-Red Melted Sealing Wax with Embossed BH Initials */}
           <div
             aria-label="Wax seal — tap to open"
-            className="relative w-12 h-12 min-[390px]:w-14 min-[390px]:h-14 shrink-0 flex items-center justify-center drop-shadow-[0_6px_10px_rgba(16,10,6,0.55)]"
+            className="relative w-[52px] h-[52px] min-[390px]:w-[58px] min-[390px]:h-[58px] shrink-0 flex items-center justify-center drop-shadow-[0_6px_9px_rgba(14,8,5,0.65)]"
           >
-            <svg viewBox="0 0 100 100" className="w-full h-full">
+            <svg viewBox="0 0 110 110" className="w-full h-full overflow-visible">
               <defs>
-                <radialGradient id="waxGrad" cx="38%" cy="34%" r="65%">
-                  <stop offset="0%" stopColor="#d12a31" />
-                  <stop offset="55%" stopColor="#9e151b" />
-                  <stop offset="100%" stopColor="#59090d" />
+                <radialGradient id="waxBodyGrad" cx="38%" cy="32%" r="68%">
+                  <stop offset="0%" stopColor="#c4242b" />
+                  <stop offset="48%" stopColor="#931319" />
+                  <stop offset="85%" stopColor="#650b10" />
+                  <stop offset="100%" stopColor="#420609" />
+                </radialGradient>
+                <radialGradient id="waxPoolGrad" cx="44%" cy="40%" r="58%">
+                  <stop offset="0%" stopColor="#851116" />
+                  <stop offset="70%" stopColor="#a3181e" />
+                  <stop offset="100%" stopColor="#5c090d" />
                 </radialGradient>
               </defs>
-              {/* Irregular melted-wax perimeter */}
+              {/* Soft contact shadow on paper */}
+              <ellipse cx="56" cy="59" rx="46" ry="44" fill="rgba(16,10,6,0.38)" />
+              {/* Irregular melted outer wax flow */}
               <path
-                d="M50 5 C63 4,74 11,83 18 C92 25,96 37,95 50 C96 64,90 77,80 85 C70 93,59 96,47 94 C34 96,21 90,13 80 C5 70,4 58,6 45 C5 31,12 18,22 12 C32 6,41 6,50 5 Z"
-                fill="url(#waxGrad)"
+                d="M55 6 C68 5,79 13,89 19 C99 26,105 39,103 53 C106 67,98 83,86 91 C76 98,64 104,51 101 C37 104,22 97,14 86 C6 76,5 62,8 48 C6 33,14 19,25 13 C36 7,44 8,55 6 Z"
+                fill="url(#waxBodyGrad)"
               />
-              {/* Raised circular impression ring */}
-              <circle
-                cx="50"
-                cy="50"
-                r="31"
+              {/* Subtle soft specular wax sheen on upper-right rim */}
+              <path
+                d="M66 15 C80 18,90 29,94 42"
+                stroke="rgba(255,205,195,0.22)"
+                strokeWidth="3"
+                strokeLinecap="round"
                 fill="none"
-                stroke="#6b0d12"
-                strokeWidth="3.5"
+              />
+              {/* Recessed inner stamp well */}
+              <circle cx="55" cy="54" r="32" fill="url(#waxPoolGrad)" />
+              {/* Raised circular wax ridge */}
+              <circle
+                cx="55"
+                cy="54"
+                r="32"
+                fill="none"
+                stroke="#53080c"
+                strokeWidth="4"
               />
               <circle
-                cx="50"
-                cy="50"
-                r="29"
+                cx="55"
+                cy="54"
+                r="30"
                 fill="none"
-                stroke="rgba(255,190,190,0.22)"
-                strokeWidth="1"
+                stroke="rgba(255,195,188,0.2)"
+                strokeWidth="1.2"
               />
-              {/* Engraved BH monogram */}
+              {/* Embossed BH monogram with top highlight & deep shadow */}
               <text
-                x="50"
-                y="56"
+                x="56"
+                y="62"
                 textAnchor="middle"
-                fill="#59090d"
+                fill="#4a060a"
                 fontFamily="Georgia, serif"
                 fontWeight="700"
-                fontSize="24"
+                fontSize="25"
                 letterSpacing="1"
               >
                 BH
               </text>
               <text
-                x="49.5"
-                y="55"
+                x="54.5"
+                y="60"
                 textAnchor="middle"
-                fill="rgba(255,195,195,0.28)"
+                fill="rgba(245,175,170,0.34)"
                 fontFamily="Georgia, serif"
                 fontWeight="700"
-                fontSize="24"
+                fontSize="25"
                 letterSpacing="1"
               >
                 BH
@@ -163,13 +197,13 @@ export function CaseFileCover({
           backfaceVisibility: "hidden",
           transform: "rotateY(180deg)",
         }}
-        className="absolute inset-0 rounded-l-[6px] rounded-r-[2px] bg-gradient-to-br from-[#a98c62] via-[#9c7e54] to-[#876b43] border border-[#251910]/45 shadow-inner p-4 flex flex-col justify-between"
+        className="absolute inset-0 rounded-l-[7px] rounded-r-[2px] manila-surface border border-[#251910]/50 shadow-inner p-4 flex flex-col justify-between brightness-90"
       >
         <div className="border border-[#251910]/20 p-3 flex-1 flex flex-col justify-between">
-          <span className="font-mono text-[8.5px] tracking-[0.2em] text-[#251910]/55">
+          <span className="font-mono text-[8.5px] tracking-[0.2em] text-[#251910]/60">
             DOSSIER RECORD // 001
           </span>
-          <span className="font-mono text-[8px] tracking-[0.16em] text-[#251910]/45 self-end">
+          <span className="font-mono text-[8px] tracking-[0.16em] text-[#251910]/50 self-end">
             INSIDE COVER
           </span>
         </div>

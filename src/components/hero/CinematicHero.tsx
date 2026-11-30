@@ -17,15 +17,18 @@ export function CinematicHero({
   onOpenCaseFile,
   children,
 }: CinematicHeroProps) {
-  // Fade identity & CTA completely by progress = 0.25 so they NEVER appear behind expanded About
+  // Fade identity & CTA completely during early cover opening (0.04 -> 0.20)
   const chromeFade = reducedMotion
     ? 1
-    : Math.max(0, Math.min(1, 1 - (progress - 0.06) / 0.19));
-  const chromeLift = reducedMotion ? 0 : Math.max(0, (progress - 0.06) * 48);
+    : Math.max(0, Math.min(1, 1 - (progress - 0.04) / 0.16));
+  const chromeLift = reducedMotion ? 0 : Math.max(0, (progress - 0.04) * 48);
   const chromeHidden = !reducedMotion && chromeFade <= 0.02;
 
   return (
-    <div className="relative z-20 mx-auto flex h-full w-full max-w-[480px] flex-col justify-between px-5 pt-[calc(env(safe-area-inset-top)+3.5rem)] pb-[max(env(safe-area-inset-bottom),0.85rem)]">
+    <div
+      style={{ paddingTop: "calc(var(--header-height) + 0.65rem)" }}
+      className="relative z-20 mx-auto flex h-full w-full max-w-[480px] flex-col justify-between px-5 pb-[max(env(safe-area-inset-bottom),0.75rem)]"
+    >
       {/* 1. Identity Block */}
       <div
         style={{

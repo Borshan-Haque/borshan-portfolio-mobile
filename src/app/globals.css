@@ -7,6 +7,9 @@
   --manila: #c3a578;
   --investigation-red: #b51d23;
   --muted-gold: #a88a57;
+  --header-bar-height: 3rem;
+  --header-top-pad: max(env(safe-area-inset-top), 0.5rem);
+  --header-height: calc(var(--header-top-pad) + var(--header-bar-height) + 1px);
 }
 
 @theme inline {
@@ -50,16 +53,18 @@ body {
     linear-gradient(175deg, #eadec6 0%, #dfcfa9 58%, #cfb88c 100%);
 }
 
-/* Authentic aged manila folder cover using real paper fiber texture */
+/* Authentic aged manila folder cover using real paper fiber texture + subtle uneven aging */
 .manila-surface {
-  background-color: #bfa278;
+  background-color: #bda076;
   background-image:
-    radial-gradient(circle at 80% 15%, rgba(255, 236, 204, 0.2), transparent 52%),
-    radial-gradient(circle at 14% 86%, rgba(38, 22, 10, 0.3), transparent 52%),
+    radial-gradient(circle at 82% 14%, rgba(255, 238, 208, 0.22), transparent 50%),
+    radial-gradient(circle at 12% 88%, rgba(40, 24, 12, 0.32), transparent 52%),
+    radial-gradient(circle at 36% 44%, rgba(162, 128, 84, 0.14), transparent 45%),
+    linear-gradient(168deg, rgba(255, 244, 224, 0.08) 0%, transparent 45%, rgba(28, 17, 9, 0.14) 100%),
     url("/assets/manila-paper-texture.jpg");
   background-size: cover;
   background-position: center;
-  background-blend-mode: overlay, multiply, normal;
+  background-blend-mode: overlay, multiply, multiply, normal, normal;
 }
 
 /* Dark walnut investigation desk with subtle wood grain */
@@ -77,61 +82,42 @@ body {
     );
 }
 
-/* Subtle irregular tungsten lamp flicker (5-12% natural variation, never strobing) */
+/* Subtle irregular tungsten lamp flicker (8-15% natural variation over 8.5s, never strobing) */
 @keyframes tungsten-flicker {
   0%, 100% {
     opacity: 1;
   }
-  18% {
-    opacity: 0.94;
-  }
-  21% {
+  14% {
     opacity: 0.99;
   }
-  47% {
-    opacity: 0.95;
+  19% {
+    opacity: 0.9;
   }
-  64% {
-    opacity: 0.89;
-  }
-  67% {
+  23% {
     opacity: 0.98;
   }
-  84% {
-    opacity: 0.93;
+  49% {
+    opacity: 0.95;
   }
-}
-
-@keyframes lamp-bulb-brightness {
-  0%, 100% {
-    filter: brightness(1);
+  59% {
+    opacity: 0.85;
   }
-  18% {
-    filter: brightness(0.94);
-  }
-  21% {
-    filter: brightness(0.99);
-  }
-  47% {
-    filter: brightness(0.95);
-  }
-  64% {
-    filter: brightness(0.89);
+  63% {
+    opacity: 0.94;
   }
   67% {
-    filter: brightness(0.98);
+    opacity: 0.99;
   }
-  84% {
-    filter: brightness(0.93);
+  82% {
+    opacity: 0.91;
+  }
+  86% {
+    opacity: 0.98;
   }
 }
 
 .animate-tungsten-flicker {
-  animation: tungsten-flicker 9s ease-in-out infinite;
-}
-
-.animate-lamp-brightness {
-  animation: lamp-bulb-brightness 9s ease-in-out infinite;
+  animation: tungsten-flicker 8.5s ease-in-out infinite;
 }
 
 /* Safe area helpers for mobile notches */
@@ -147,8 +133,7 @@ body {
   html {
     scroll-behavior: auto;
   }
-  .animate-tungsten-flicker,
-  .animate-lamp-brightness {
+  .animate-tungsten-flicker {
     animation: none;
   }
 }
