@@ -1,26 +1,154 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --obsidian: #100d0a;
+  --walnut: #251910;
+  --ivory: #e9dcc2;
+  --manila: #c3a578;
+  --investigation-red: #b51d23;
+  --muted-gold: #a88a57;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-obsidian: var(--obsidian);
+  --color-walnut: var(--walnut);
+  --color-ivory: var(--ivory);
+  --color-manila: var(--manila);
+  --color-investigation-red: var(--investigation-red);
+  --color-muted-gold: var(--muted-gold);
+
+  --font-serif: var(--font-serif-editorial), Georgia, serif;
+  --font-mono: var(--font-mono-dossier), ui-monospace, monospace;
+  --font-sans: var(--font-sans-body), system-ui, sans-serif;
+  --font-signature: var(--font-signature), cursive;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: #100d0a;
+  color: #e9dcc2;
+  scroll-behavior: auto;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans-body), system-ui, sans-serif;
+  background-color: #100d0a;
+  color: #e9dcc2;
+}
+
+/* Subtle analog film grain overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.055'/%3E%3C/svg%3E");
+}
+
+/* Aged ivory inner document paper */
+.paper-surface {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 248, 232, 0.14), transparent 52%),
+    radial-gradient(circle at 85% 88%, rgba(168, 138, 87, 0.12), transparent 48%),
+    linear-gradient(175deg, #eadec6 0%, #dfcfa9 58%, #cfb88c 100%);
+}
+
+/* Authentic aged manila folder cover using real paper fiber texture */
+.manila-surface {
+  background-color: #bfa278;
+  background-image:
+    radial-gradient(circle at 80% 15%, rgba(255, 236, 204, 0.2), transparent 52%),
+    radial-gradient(circle at 14% 86%, rgba(38, 22, 10, 0.3), transparent 52%),
+    url("/assets/manila-paper-texture.jpg");
+  background-size: cover;
+  background-position: center;
+  background-blend-mode: overlay, multiply, normal;
+}
+
+/* Dark walnut investigation desk with subtle wood grain */
+.walnut-desk {
+  background-color: #120d09;
+  background-image:
+    radial-gradient(ellipse at 74% 16%, rgba(180, 132, 74, 0.12), transparent 55%),
+    radial-gradient(ellipse at 50% 60%, rgba(37, 25, 16, 0.55), rgba(10, 7, 5, 0.96) 85%),
+    repeating-linear-gradient(
+      92deg,
+      rgba(48, 30, 17, 0.14) 0px,
+      rgba(48, 30, 17, 0.14) 2px,
+      rgba(16, 11, 7, 0.18) 2px,
+      rgba(16, 11, 7, 0.18) 7px
+    );
+}
+
+/* Subtle irregular tungsten lamp flicker (5-12% natural variation, never strobing) */
+@keyframes tungsten-flicker {
+  0%, 100% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 0.94;
+  }
+  21% {
+    opacity: 0.99;
+  }
+  47% {
+    opacity: 0.95;
+  }
+  64% {
+    opacity: 0.89;
+  }
+  67% {
+    opacity: 0.98;
+  }
+  84% {
+    opacity: 0.93;
+  }
+}
+
+@keyframes lamp-bulb-brightness {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  18% {
+    filter: brightness(0.94);
+  }
+  21% {
+    filter: brightness(0.99);
+  }
+  47% {
+    filter: brightness(0.95);
+  }
+  64% {
+    filter: brightness(0.89);
+  }
+  67% {
+    filter: brightness(0.98);
+  }
+  84% {
+    filter: brightness(0.93);
+  }
+}
+
+.animate-tungsten-flicker {
+  animation: tungsten-flicker 9s ease-in-out infinite;
+}
+
+.animate-lamp-brightness {
+  animation: lamp-bulb-brightness 9s ease-in-out infinite;
+}
+
+/* Safe area helpers for mobile notches */
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top), 0.75rem);
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 1rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-tungsten-flicker,
+  .animate-lamp-brightness {
+    animation: none;
+  }
 }

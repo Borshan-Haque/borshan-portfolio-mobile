@@ -1,0 +1,65 @@
+"use client";
+
+import React from "react";
+import { CASE_FILE_DATA } from "@/data/caseFile";
+
+interface AboutDocumentProps {
+  children: React.ReactNode;
+}
+
+/**
+ * Reusable physical dossier document container.
+ * Renders the opened left manila cover edge, stacked paper edges,
+ * right-side section tabs, and warm directional top-right lighting
+ * so the full About content lives inside the opened dossier.
+ */
+export function AboutDocument({ children }: AboutDocumentProps) {
+  return (
+    <div className="relative mx-auto w-[94%] max-w-[448px]">
+      {/* Subtle opened left manila cover edge (continuous with State 2 reference) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-2.5 top-2 bottom-2 w-3.5 rounded-l-sm manila-surface border border-r-0 border-[#251910]/60 shadow-[inset_-3px_0_8px_rgba(16,10,6,0.45)]"
+      />
+
+      {/* Right-side physical dossier tabs */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-2.5 top-8 flex flex-col gap-3 z-0"
+      >
+        {CASE_FILE_DATA.tabs.map((tab, idx) => (
+          <div
+            key={tab.id}
+            className={`w-4 h-12 rounded-r-[3px] manila-surface border border-l-0 border-[#251910]/45 flex items-center justify-center shadow-sm ${
+              idx === 0 ? "brightness-105" : "opacity-85"
+            }`}
+          >
+            <span className="[writing-mode:vertical-rl] text-[6.5px] font-mono font-medium tracking-[0.16em] text-[#251910]/85">
+              {tab.label}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      {/* Stacked inner paper edge backing */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px] rounded-sm bg-[#cbb38a] border border-[#A88A57]/45"
+      />
+
+      {/* Main readable aged-ivory document sheet */}
+      <article className="relative z-10 paper-surface text-[#100D0A] rounded-sm shadow-[0_24px_60px_rgba(0,0,0,0.75)] border border-[#A88A57]/55 px-5 min-[390px]:px-6 pt-7 pb-9">
+        {/* Consistent warm top-right lamp highlight */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-sm"
+          style={{
+            background:
+              "radial-gradient(circle at 90% 6%, rgba(255, 228, 184, 0.28), transparent 48%)",
+          }}
+        />
+        <div className="relative z-10">{children}</div>
+      </article>
+    </div>
+  );
+}
