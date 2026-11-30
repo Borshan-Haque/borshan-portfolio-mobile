@@ -79,11 +79,11 @@ export function CaseFilePages({
 
         <div className="relative z-10">
           <div className="flex items-center justify-between border-b border-[#251910]/20 pb-2">
-            <span className="font-mono text-[9.5px] font-semibold tracking-[0.18em] text-[#B51D23]">
-              {CASE_FILE_DATA.about.sectionCode}
+            <span className="font-mono text-[8.5px] font-semibold tracking-[0.16em] text-[#B51D23]">
+              {CASE_FILE_DATA.about.classification}
             </span>
-            <span className="font-mono text-[8.5px] tracking-[0.15em] text-[#251910]/60">
-              EXHIBIT A
+            <span className="font-mono text-[8px] tracking-[0.14em] text-[#B51D23]/85 border border-[#B51D23]/40 px-1.5 py-0.5 -rotate-3">
+              {CASE_FILE_DATA.about.exhibit}
             </span>
           </div>
 
@@ -95,7 +95,11 @@ export function CaseFilePages({
             ))}
           </p>
 
-          <p className="mt-2.5 font-serif text-[12px] min-[390px]:text-[13px] leading-snug text-[#251910]/85 line-clamp-4">
+          <p className="mt-2 font-mono text-[8.5px] tracking-[0.12em] text-[#251910]/70 leading-snug">
+            {CASE_FILE_DATA.about.identity}
+          </p>
+
+          <p className="mt-2 font-serif text-[12px] min-[390px]:text-[13px] leading-snug text-[#251910]/85 line-clamp-3">
             {CASE_FILE_DATA.about.lead}
           </p>
         </div>

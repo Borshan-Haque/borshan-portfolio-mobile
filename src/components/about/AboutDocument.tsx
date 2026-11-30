@@ -12,12 +12,15 @@ interface AboutDocumentProps {
  * Reusable physical dossier document container.
  * Renders the opened left manila cover edge, stacked paper edges,
  * right-side section tabs, and warm directional top-right lighting
- * so the full About content lives inside the opened dossier.
+ * so the complete About dossier grows naturally with its content.
  */
-export function AboutDocument({ children, reducedMotion = false }: AboutDocumentProps) {
+export function AboutDocument({
+  children,
+  reducedMotion = false,
+}: AboutDocumentProps) {
   return (
-    <div className="relative mx-auto w-[94%] max-w-[448px]">
-      {/* Subtle opened left manila cover edge (continuous with State 2 reference) */}
+    <div className="relative mx-auto w-[91%] min-[360px]:w-[93%] min-[390px]:w-[94%] max-w-[448px]">
+      {/* Subtle opened left manila cover edge (continuous with opened dossier) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-2.5 top-2 bottom-2 w-3.5 rounded-l-sm manila-surface border border-r-0 border-[#251910]/60 shadow-[inset_-3px_0_8px_rgba(16,10,6,0.45)]"
@@ -53,7 +56,13 @@ export function AboutDocument({ children, reducedMotion = false }: AboutDocument
       />
 
       {/* Main readable aged-ivory document sheet */}
-      <article className="relative z-10 paper-surface text-[#100D0A] rounded-sm shadow-[0_24px_60px_rgba(0,0,0,0.75)] border border-[#A88A57]/55 px-5 min-[390px]:px-6 pt-7 pb-9">
+      <article className="relative z-10 paper-surface text-[#100D0A] rounded-sm shadow-[0_24px_60px_rgba(0,0,0,0.75)] border border-[#A88A57]/55 px-4 min-[375px]:px-5 min-[414px]:px-6 pt-6 pb-8">
+        {/* Subtle paper fiber grain */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-sm film-grain opacity-45"
+        />
+
         {/* Consistent warm top-right lamp highlight synchronized with tungsten flicker */}
         <div
           aria-hidden="true"
@@ -62,7 +71,7 @@ export function AboutDocument({ children, reducedMotion = false }: AboutDocument
           }`}
           style={{
             background:
-              "radial-gradient(circle at 90% 6%, rgba(255, 228, 184, 0.3), transparent 48%)",
+              "radial-gradient(circle at 90% 3%, rgba(255, 228, 184, 0.28), transparent 42%)",
           }}
         />
         <div className="relative z-10">{children}</div>

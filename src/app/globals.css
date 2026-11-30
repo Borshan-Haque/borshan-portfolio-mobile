@@ -45,12 +45,14 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.055'/%3E%3C/svg%3E");
 }
 
-/* Aged ivory inner document paper */
+/* Aged ivory inner document paper with restrained edge shading & subtle fiber feel */
 .paper-surface {
-  background:
-    radial-gradient(circle at 18% 12%, rgba(255, 248, 232, 0.14), transparent 52%),
-    radial-gradient(circle at 85% 88%, rgba(168, 138, 87, 0.12), transparent 48%),
-    linear-gradient(175deg, #eadec6 0%, #dfcfa9 58%, #cfb88c 100%);
+  background-color: #e6d7ba;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(255, 250, 240, 0.24), transparent 52%),
+    radial-gradient(circle at 86% 88%, rgba(160, 128, 78, 0.14), transparent 50%),
+    linear-gradient(90deg, rgba(44, 28, 14, 0.06) 0%, transparent 4%, transparent 96%, rgba(44, 28, 14, 0.05) 100%),
+    linear-gradient(175deg, #ece1ca 0%, #e1d2b1 58%, #d4be94 100%);
 }
 
 /* Authentic aged manila folder cover using real paper fiber texture + subtle uneven aging */
