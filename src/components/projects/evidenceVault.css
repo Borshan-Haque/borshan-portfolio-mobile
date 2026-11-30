@@ -1,0 +1,171 @@
+/* Scoped styles for THE EVIDENCE BOARD (Projects section only) */
+
+/* Realistic dark walnut / leather investigation board surface */
+.investigation-board-surface {
+  background-color: #140d09;
+  background-image:
+    /* Soft directional warm tungsten light from upper-left area */
+    radial-gradient(ellipse 68% 28% at 14% 3%, rgba(244, 189, 114, 0.16), transparent 62%),
+    /* Slightly warmer central investigation workspace */
+    radial-gradient(ellipse 82% 56% at 50% 42%, rgba(56, 34, 21, 0.42), transparent 76%),
+    /* Natural dark vignette along board perimeter */
+    radial-gradient(circle at 50% 50%, transparent 44%, rgba(7, 4, 3, 0.88) 100%),
+    /* Subtle multi-scale organic grain resembling leather / dark walnut */
+    repeating-linear-gradient(
+      93deg,
+      rgba(52, 32, 19, 0.08) 0px,
+      rgba(52, 32, 19, 0.08) 2px,
+      rgba(10, 6, 4, 0.11) 2px,
+      rgba(10, 6, 4, 0.11) 8px
+    ),
+    repeating-linear-gradient(
+      4deg,
+      rgba(38, 23, 14, 0.07) 0px,
+      rgba(38, 23, 14, 0.07) 3px,
+      rgba(9, 5, 3, 0.09) 3px,
+      rgba(9, 5, 3, 0.09) 12px
+    );
+}
+
+/* Distinct opaque paper tone variants so red thread never bleeds through */
+.board-paper-ivory {
+  background-color: #ebe0c6;
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(255, 252, 244, 0.28), transparent 55%),
+    radial-gradient(circle at 86% 88%, rgba(154, 122, 74, 0.16), transparent 50%),
+    linear-gradient(172deg, #eee4cc 0%, #e4d4b4 58%, #d7c299 100%);
+}
+
+.board-paper-aged {
+  background-color: #dfcea9;
+  background-image:
+    radial-gradient(circle at 78% 18%, rgba(255, 245, 224, 0.2), transparent 50%),
+    radial-gradient(circle at 14% 85%, rgba(92, 62, 32, 0.16), transparent 52%),
+    linear-gradient(176deg, #e7d6b4 0%, #dcc79e 56%, #cfb484 100%);
+}
+
+.board-paper-parchment {
+  background-color: #e4d7bc;
+  background-image:
+    radial-gradient(circle at 25% 22%, rgba(255, 249, 236, 0.24), transparent 52%),
+    radial-gradient(circle at 82% 84%, rgba(122, 92, 52, 0.15), transparent 48%),
+    linear-gradient(168deg, #eadec4 0%, #dfd0af 62%, #d2bd92 100%);
+}
+
+.board-paper-burgundy {
+  background-color: #5c1317;
+  background-image:
+    radial-gradient(circle at 22% 18%, rgba(145, 36, 40, 0.35), transparent 58%),
+    linear-gradient(160deg, #68161b 0%, #4b0f13 65%, #370a0d 100%);
+}
+
+.vault-blueprint-grid {
+  background-color: #eae0ca;
+  background-image:
+    linear-gradient(rgba(37, 25, 16, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 25, 16, 0.07) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* Irregular physical paper silhouette polygons (use only on leaf sheets, never preserve-3d ancestors) */
+.deckle-edge-a {
+  clip-path: polygon(
+    0.4% 0.8%,
+    28% 0.2%,
+    64% 0.6%,
+    99.5% 0.3%,
+    99.8% 36%,
+    99.2% 72%,
+    99.7% 99.4%,
+    66% 99.7%,
+    31% 99.2%,
+    0.5% 99.6%,
+    0.1% 62%,
+    0.6% 29%
+  );
+}
+
+.deckle-edge-b {
+  clip-path: polygon(
+    0.2% 0.4%,
+    38% 0.7%,
+    77% 0.2%,
+    99.6% 0.8%,
+    99.3% 44%,
+    99.8% 78%,
+    99.4% 99.5%,
+    58% 99.2%,
+    22% 99.7%,
+    0.3% 99.3%,
+    0.6% 52%,
+    0.2% 24%
+  );
+}
+
+/* Irregular multi-keyframe wind sway patterns (pendulum around top pushpin) */
+@keyframes paper-wind-a {
+  0%, 100% {
+    transform: perspective(900px) rotateZ(-1.6deg) rotateX(1.4deg) rotateY(-0.9deg) translate3d(0, 0, 0);
+  }
+  26% {
+    transform: perspective(900px) rotateZ(2deg) rotateX(3.4deg) rotateY(1.4deg) translate3d(1.5px, 2.5px, 2px);
+  }
+  52% {
+    transform: perspective(900px) rotateZ(-0.5deg) rotateX(1.9deg) rotateY(-0.7deg) translate3d(-1px, 1px, 0);
+  }
+  76% {
+    transform: perspective(900px) rotateZ(2.4deg) rotateX(4deg) rotateY(1.9deg) translate3d(2.5px, 4px, 3px);
+  }
+}
+
+@keyframes paper-wind-b {
+  0%, 100% {
+    transform: perspective(900px) rotateZ(1.7deg) rotateX(1.6deg) rotateY(1deg) translate3d(0, 0, 0);
+  }
+  28% {
+    transform: perspective(900px) rotateZ(-2.1deg) rotateX(3.8deg) rotateY(-1.5deg) translate3d(-2px, 3.5px, 2px);
+  }
+  58% {
+    transform: perspective(900px) rotateZ(0.8deg) rotateX(2.1deg) rotateY(0.9deg) translate3d(1px, 1px, 0);
+  }
+  82% {
+    transform: perspective(900px) rotateZ(-2.3deg) rotateX(3.3deg) rotateY(-1.7deg) translate3d(-2.5px, 4px, 3px);
+  }
+}
+
+.wind-sway-a {
+  transform-origin: 50% 4px;
+  animation: paper-wind-a 5.4s ease-in-out infinite;
+}
+
+.wind-sway-b {
+  transform-origin: 50% 4px;
+  animation: paper-wind-b 6.2s ease-in-out infinite;
+}
+
+.wind-paused {
+  animation-play-state: paused !important;
+}
+
+@keyframes board-doc-settle {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.board-doc-settle {
+  animation: board-doc-settle 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wind-sway-a,
+  .wind-sway-b,
+  .board-doc-settle {
+    animation: none !important;
+  }
+}

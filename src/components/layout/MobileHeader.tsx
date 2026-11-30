@@ -94,7 +94,11 @@ export function MobileHeader({ onNavigate }: MobileHeaderProps) {
                   {tab.available ? (
                     <button
                       type="button"
-                      onClick={() => handleLinkClick("about-reveal")}
+                      onClick={() =>
+                        handleLinkClick(
+                          tab.id === "about" ? "about-reveal" : tab.id
+                        )
+                      }
                       className="w-full min-h-[44px] py-2.5 flex items-center justify-between text-left text-sm font-mono tracking-wider text-[#E9DCC2] hover:text-[#C3A578]"
                     >
                       <span>

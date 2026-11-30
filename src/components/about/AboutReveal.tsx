@@ -18,6 +18,7 @@ interface AboutRevealProps {
 }
 
 export function AboutReveal({
+
   progress = 1,
   reducedMotion = false,
 }: AboutRevealProps) {
@@ -37,9 +38,8 @@ export function AboutReveal({
         pointerEvents: isInteractive ? "auto" : "none",
         paddingTop: reducedMotion ? "1.5rem" : "calc(var(--header-height) + 0.9rem)",
       }}
-      className={`relative z-20 px-2 pb-16 pb-safe ${
-        reducedMotion ? "bg-[#100D0A]" : "-mt-[100svh] bg-transparent"
-      }`}
+      className={`relative z-20 px-2 pb-7 ${reducedMotion ? "bg-[#100D0A]" : "-mt-[100svh] bg-transparent"
+        }`}
     >
       <AboutDocument reducedMotion={reducedMotion}>
         <SubjectProfile reducedMotion={reducedMotion} />

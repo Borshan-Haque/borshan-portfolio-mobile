@@ -26,9 +26,8 @@ export function VintageDeskLamp({ reducedMotion = false }: VintageDeskLampProps)
 
       {/* Synchronized emitted tungsten bulb glow centered on the filament */}
       <div
-        className={`absolute top-[57%] left-[38%] -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full bg-[radial-gradient(circle,rgba(255,232,192,0.52)_0%,rgba(236,184,116,0.18)_44%,transparent_72%)] ${
-          reducedMotion ? "" : "animate-tungsten-flicker"
-        }`}
+        className={`absolute top-[57%] left-[38%] -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full bg-[radial-gradient(circle,rgba(255,232,192,0.52)_0%,rgba(236,184,116,0.18)_44%,transparent_72%)] ${reducedMotion ? "" : "animate-tungsten-flicker"
+          }`}
       />
     </div>
   );

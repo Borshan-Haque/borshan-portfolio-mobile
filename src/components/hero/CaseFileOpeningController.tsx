@@ -11,6 +11,9 @@ import { DeskEnvironment } from "./DeskEnvironment";
 import { CinematicHero } from "./CinematicHero";
 import { CSSCaseFile } from "./CSSCaseFile";
 import { AboutReveal } from "@/components/about/AboutReveal";
+import { ProjectsArchive } from "@/components/projects/ProjectsArchive";
+import { ExperienceSection } from "@/components/experience/ExperienceSection";
+import { ContactSection } from "@/components/contact/ContactSection";
 
 const emptySubscribe = () => () => {};
 
@@ -272,6 +275,15 @@ export function CaseFileOpeningController() {
 
       {/* Seamless Full-Width About Document Container */}
       <AboutReveal progress={progress} reducedMotion={reducedMotion} />
+
+      {/* Step 3: The Evidence Archive (Projects + Nexloom Business Showcase) */}
+      <ProjectsArchive />
+
+      {/* Step 4: The Professional Records (Experience Timeline + Extracted Dossiers) */}
+      <ExperienceSection />
+
+      {/* Step 5: The Confidential Correspondence (Contact + Case Closed Footer) */}
+      <ContactSection />
 
       {/* Development-only ?debug=1 Telemetry HUD */}
       {showDebug && (

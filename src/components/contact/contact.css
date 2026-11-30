@@ -1,0 +1,109 @@
+/* Scoped styles for THE CONFIDENTIAL CORRESPONDENCE (Contact section only) */
+
+.contact-desk-surface {
+  background-color: #110b08;
+  background-image:
+    /* Warm upper-left desk lamp glow */
+    radial-gradient(ellipse 68% 30% at 14% 4%, rgba(244, 189, 114, 0.16), transparent 64%),
+    /* Restrained center leather/walnut warmth */
+    radial-gradient(ellipse 84% 58% at 50% 44%, rgba(50, 30, 18, 0.42), transparent 76%),
+    /* Natural dark edge vignette */
+    radial-gradient(circle at 50% 50%, transparent 45%, rgba(6, 3, 2, 0.9) 100%),
+    /* Subtle wood/leather desk grain */
+    repeating-linear-gradient(
+      92deg,
+      rgba(48, 30, 18, 0.08) 0px,
+      rgba(48, 30, 18, 0.08) 2px,
+      rgba(10, 6, 4, 0.11) 2px,
+      rgba(10, 6, 4, 0.11) 9px
+    );
+}
+
+.contact-paper-ivory {
+  background-color: #ebe0c6;
+  background-image:
+    radial-gradient(circle at 18% 14%, rgba(255, 252, 244, 0.3), transparent 54%),
+    radial-gradient(circle at 86% 86%, rgba(154, 122, 74, 0.16), transparent 50%),
+    linear-gradient(173deg, #eee4cc 0%, #e4d4b4 58%, #d7c299 100%);
+}
+
+.contact-polaroid-paper {
+  background-color: #ede2ca;
+  background-image:
+    radial-gradient(circle at 22% 18%, rgba(255, 250, 238, 0.32), transparent 54%),
+    linear-gradient(168deg, #f1e7d0 0%, #e4d5b6 64%, #d5c19a 100%);
+}
+
+.contact-envelope-surface {
+  background-color: #b89668;
+  background-image:
+    radial-gradient(circle at 24% 18%, rgba(255, 236, 198, 0.2), transparent 52%),
+    radial-gradient(circle at 84% 88%, rgba(44, 26, 13, 0.28), transparent 54%),
+    linear-gradient(172deg, rgba(255, 244, 224, 0.1) 0%, transparent 50%, rgba(28, 17, 9, 0.14) 100%),
+    url("/assets/manila-paper-texture.jpg");
+  background-size: cover;
+  background-position: center;
+  background-blend-mode: overlay, multiply, normal, normal;
+}
+
+/* Gentle 3D ambient Polaroid floating animation (translateY 2-4px + ~1deg rotateZ, 6.2s cycle) */
+@keyframes polaroid-float {
+  0%, 100% {
+    transform: perspective(1050px) translate3d(0, 0, 0) rotateX(1deg) rotateY(-1.2deg) rotateZ(-0.5deg);
+  }
+  50% {
+    transform: perspective(1050px) translate3d(0, -3.5px, 6px) rotateX(2.4deg) rotateY(1.4deg) rotateZ(0.6deg);
+  }
+}
+
+.polaroid-ambient-float {
+  animation: polaroid-float 6.2s ease-in-out infinite;
+}
+
+.polaroid-paused {
+  animation-play-state: paused !important;
+}
+
+/* Envelope extracted letter settle */
+@keyframes letter-expand-in {
+  0% {
+    opacity: 0.25;
+    transform: translate3d(0, 18px, 0) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.contact-letter-settle {
+  animation: letter-expand-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Physical rubber stamp press once on entry / dispatch */
+@keyframes contact-stamp-press {
+  0% {
+    opacity: 0.15;
+    transform: scale(1.16) translate3d(0, -4px, 0);
+  }
+  75% {
+    opacity: 0.96;
+    transform: scale(0.985) translate3d(0, 0.5px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.contact-stamp-active {
+  animation: contact-stamp-press 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroid-ambient-float,
+  .contact-letter-settle,
+  .contact-stamp-active {
+    animation: none !important;
+  }
+}

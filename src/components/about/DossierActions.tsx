@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import { FileText, Mail, ArrowRight } from "lucide-react";
 import { CASE_FILE_DATA } from "@/data/caseFile";
@@ -36,16 +38,27 @@ export function DossierActions({
         </a>
       </div>
 
-      {/* Transition into Projects: Slightly exposed next physical document */}
-      <div
-        aria-label="Upcoming Projects Archive Preview"
-        className="mt-8 pt-5 border-t border-dashed border-[#251910]/30"
-      >
+      {/* Functional Transition into Projects: Slightly exposed next physical document */}
+      <div className="mt-8 pt-5 border-t border-dashed border-[#251910]/30">
         <p className="font-mono text-[10px] tracking-[0.18em] text-[#251910]/65 mb-2.5">
           {projectsTeaser.label}
         </p>
 
-        <div className="relative rounded-[2px] border border-[#251910]/30 bg-[#dfd0b1] px-4 py-3.5 shadow-[0_6px_14px_rgba(16,10,6,0.16)]">
+        <a
+          href="#projects"
+          onClick={(e) => {
+            const target = document.getElementById("projects");
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({
+                behavior: reducedMotion ? "auto" : "smooth",
+              });
+            }
+          }}
+          tabIndex={isInteractive ? 0 : -1}
+          aria-label="Continue to 02 The Evidence Archive Projects"
+          className="block rounded-[2px] border border-[#251910]/35 bg-[#dfd0b1] hover:bg-[#d7c49e] px-4 py-3.5 shadow-[0_6px_14px_rgba(16,10,6,0.16)] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B51D23]"
+        >
           <div className="flex items-center justify-between gap-3">
             <div>
               <span className="block font-mono text-[9.5px] font-semibold tracking-[0.16em] text-[#B51D23]">
@@ -63,7 +76,7 @@ export function DossierActions({
               <ArrowRight className="w-4 h-4 text-[#B51D23] shrink-0" />
             </div>
           </div>
-        </div>
+        </a>
       </div>
     </RevealOnScroll>
   );

@@ -1,3 +1,6 @@
+export const PRIMARY_CONTACT_EMAIL = "haqueborshan@gmail.com";
+export const PRIMARY_MAILTO = `mailto:${PRIMARY_CONTACT_EMAIL}`;
+
 export interface DossierTab {
   id: string;
   label: string;
@@ -44,9 +47,9 @@ export const CASE_FILE_DATA = {
   },
   tabs: [
     { id: "about", label: "ABOUT", code: "01", available: true },
-    { id: "projects", label: "PROJECTS", code: "02", available: false },
-    { id: "experience", label: "EXPERIENCE", code: "03", available: false },
-    { id: "contact", label: "CONTACT", code: "04", available: false },
+    { id: "projects", label: "PROJECTS", code: "02", available: true },
+    { id: "experience", label: "EXPERIENCE", code: "03", available: true },
+    { id: "contact", label: "CONTACT", code: "04", available: true },
   ] satisfies DossierTab[],
   about: {
     classification: "CASE FILE #001 • 01 / ABOUT ME",
@@ -234,7 +237,7 @@ export const CASE_FILE_DATA = {
     },
   },
   actions: {
-    email: "mailto:contact@borshanhaque.com",
+    email: PRIMARY_MAILTO,
     cvRequestSubject:
       "Request%20CV%20%E2%80%94%20Borshan%20Haque%20(Case%20File%20%23001)",
   },
