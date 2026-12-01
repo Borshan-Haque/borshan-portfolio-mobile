@@ -20,21 +20,40 @@ export function CaseFilePages({
       style={{ transformStyle: "preserve-3d" }}
       className="absolute inset-0 pointer-events-none"
     >
-      {/* Physical Section Tabs protruding along the right edge */}
-      {CASE_FILE_DATA.tabs.map((tab, idx) => (
-        <div
-          key={tab.id}
-          style={{
-            top: `${22 + idx * 64}px`,
-            transform: `translateZ(${idx * 1.5}px)`,
-          }}
-          className="absolute -right-[19px] w-[22px] h-[52px] rounded-r-[3px] manila-surface border border-l-0 border-[#251910]/40 flex items-center justify-center shadow-sm"
-        >
-          <span className="[writing-mode:vertical-rl] text-[7px] font-mono font-medium tracking-[0.18em] text-[#251910]/85">
-            {tab.label}
-          </span>
-        </div>
-      ))}
+      {/* Physical Section Tabs protruding along the right edge with layered wear */}
+      {CASE_FILE_DATA.tabs.map((tab, idx) => {
+        const tabShades = [
+          "bg-[#cbb086]",
+          "bg-[#c1a377]",
+          "bg-[#d1b993]",
+          "bg-[#b8976a]",
+        ];
+        return (
+          <div
+            key={tab.id}
+            style={{
+              top: `${20 + idx * 63}px`,
+              transform: `translateZ(${idx * 1.6}px)`,
+            }}
+            className={`absolute -right-[20px] w-[24px] h-[54px] rounded-r-[5px] ${
+              tabShades[idx % tabShades.length]
+            } border border-l-0 border-[#251910]/55 flex items-center justify-center shadow-[3px_4px_7px_rgba(12,7,4,0.48),inset_-1px_0_2px_rgba(255,244,224,0.22),inset_2px_0_4px_rgba(37,25,16,0.24)] overflow-hidden`}
+          >
+            {/* Subtle aged paper fiber texture & attachment crease */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 manila-surface opacity-45"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 w-[3px] bg-gradient-to-r from-[#251910]/30 to-transparent"
+            />
+            <span className="relative z-10 [writing-mode:vertical-rl] text-[7.2px] font-mono font-semibold tracking-[0.18em] text-[#1f150c]/88">
+              {tab.label}
+            </span>
+          </div>
+        );
+      })}
 
       {/* Stacked inner paper layers for visible physical thickness */}
       {[
